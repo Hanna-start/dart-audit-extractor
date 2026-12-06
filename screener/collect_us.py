@@ -48,10 +48,10 @@ if __name__ == "__main__":
         except Exception:
             pass
 
-from common import get_conn, DATA_DIR
+from common import get_conn, DATA_DIR, sec_headers
 
 US_INDEX = DATA_DIR / "us_index.json"
-UA = {"User-Agent": "Hanna Park jwnee2013@gmail.com"}
+UA = sec_headers()   # SEC_USER_AGENT (환경변수 또는 .env)
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 
 # US-GAAP 태그 후보(폴백) → 한국 계정명. '최신·최다 커버리지' 태그를 고름.

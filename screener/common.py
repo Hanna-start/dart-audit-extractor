@@ -37,6 +37,23 @@ def load_key(cli: str | None = None) -> str:
     return ""
 
 
+def sec_headers() -> dict:
+    """SEC EDGAR 요청 헤더. SEC는 연락처가 담긴 User-Agent를 요구한다.
+
+    공개 저장소에 연락처를 두지 않으려고 환경변수 > .env 의 SEC_USER_AGENT에서 읽는다.
+    예: SEC_USER_AGENT="이름 you@example.com"
+    """
+    ua = os.environ.get("SEC_USER_AGENT", "").strip()
+    envp = ROOT / ".env"
+    if not ua and envp.exists():
+        for line in envp.read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("SEC_USER_AGENT="):
+                ua = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if not ua:
+        sys.exit('[!] SEC_USER_AGENT 필요 (환경변수 또는 .env). 예: SEC_USER_AGENT="이름 you@example.com"')
+    return {"User-Agent": ua}
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
     corp_code    TEXT PRIMARY KEY,

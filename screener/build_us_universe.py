@@ -27,12 +27,12 @@ if __name__ == "__main__":
         except Exception:
             pass
 
-from common import DATA_DIR
+from common import DATA_DIR, sec_headers
 
 US_INDEX = DATA_DIR / "us_index.json"
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 # SEC는 본인 식별용 User-Agent(이메일)만 요구 — 발급/승인 절차 없음.
-UA = {"User-Agent": "Hanna Park jwnee2013@gmail.com"}
+UA = sec_headers()   # SEC_USER_AGENT (환경변수 또는 .env)
 
 
 def _norm(t: str) -> str:
